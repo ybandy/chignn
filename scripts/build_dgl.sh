@@ -1,10 +1,10 @@
 ORIG_PWD=${PWD}
 export DGL_HOME=`realpath ${ORIG_PWD}/dgl`
 
-#git clone https://github.com/dmlc/dgl.git
+git clone https://github.com/ybandy/dgl.git
 cd ${DGL_HOME}
-#git checkout 3d16000b4170fa741ed9e9667f22ba84d3493026
-#git submodule update --init --recursive
+git checkout chignn_v1.0
+git submodule update --init --recursive
 
 bash script/build_dgl.sh -g 2>&1 | tee ${ORIG_PWD}/build_dgl.log
 

@@ -47,20 +47,7 @@ The computational environment we tested is as follows.
    pip install cmake==3.31.4 cython==3.0.12 torchmetrics
    ```
 
-1. Clone the modified DGL
-
-   The following steps are for anonymity. They will be replaced by `git clone` in the future.
-   The long one-liner is a replacement for `git submodule update --init --recursive` as the latter does not work for the anonymized repository.
-   ```
-   wget -O dgl.zip https://anonymous.4open.science/api/repo/dgl-7761/zip
-   mkdir dgl
-   pushd dgl
-   unzip ../dgl.zip
-   counter=0; hash_list=("bfad207b448480783a1f428ae3d93d87032d8349" "e2bdd3bee8cb6501558042633fa59144cc8b7f5f" "f8d7d77c06936315286eb55f8de22cd23c188571" "e0f1b88b8efcb24ffa0ec55eabb78fbe61e58ae7" "4c47ca200209550c5628c89803591f8a753c8181" "80090603e43f6ddc870cc42e1403dd0af07744cc" "428802d1a5634f96bcd0705fab379ff0113bcf13" "709ddec37ff87e6087097ed6e49526dac21dcbc9" "f7dcc1ea60819475dffd3a45059e16f04381bee7" "4454de4b878f31d41c5b7578fe6ca24bba5ea3f4" "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7" "7d9e85b6b2e9bf501021f857f2f3cbe43bc37c85" "1115dad3ffa0994e3f43b693d9b9cc99944c64c1"); while read -r line; do if [[ $line =~ path[[:space:]]*=[[:space:]]*(.*) ]]; then path=${BASH_REMATCH[1]}; fi; if [[ $line =~ url[[:space:]]*=[[:space:]]*(.*) ]]; then url=${BASH_REMATCH[1]}; git clone --recursive $url $path; pushd $path; git fetch origin ${hash_list[$counter]}; git checkout ${hash_list[$counter]}; popd; ((counter++)); fi; done < .gitmodules
-   popd
-   ```
-
-1. Build the modified DGL
+1. Clone and build our fork of DGL
 
    ```
    bash scripts/build_dgl.sh
